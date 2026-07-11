@@ -1,0 +1,51 @@
+<% var tituloPagina = 'Projetos' %>
+<%- include('partials/header') %>
+
+<section style="padding-top:60px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Portfólio</span>
+      <h2>Projetos</h2>
+      <p style="color:var(--cinza-medio);">Sistemas, sites e trabalhos académicos desenvolvidos pela AC Services.</p>
+    </div>
+
+    <% if (projetos && projetos.length) { %>
+      <div class="grid-3">
+        <% projetos.forEach(p => { %>
+          <div class="project-card">
+            <div class="project-thumb">
+              <% if (p.imagem) { %>
+                <img src="<%= p.imagem %>" alt="<%= p.titulo %>">
+              <% } else { %>
+                &lt;<%= p.categoria %>/&gt;
+              <% } %>
+            </div>
+            <div class="project-body">
+              <span class="project-tag"><%= p.categoria %></span>
+              <h3><%= p.titulo %></h3>
+              <p><%= p.descricao %></p>
+              <% if (p.tecnologias) { %>
+                <div class="tech-tags">
+                  <% p.tecnologias.split(',').forEach(t => { %>
+                    <span class="tech-tag"><%= t.trim() %></span>
+                  <% }) %>
+                </div>
+              <% } %>
+              <% if (p.link_externo) { %>
+                <div style="margin-top:16px;">
+                  <a href="<%= p.link_externo %>" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Ver projeto →</a>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        Ainda sem projetos publicados.<br>Inicia sessão no painel administrativo para adicionar o teu primeiro projeto.
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

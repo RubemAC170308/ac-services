@@ -1,0 +1,43 @@
+<% var tituloAdmin = 'Mensagens'; var paginaAtiva = 'mensagens'; %>
+<%- include('_layout_top', { tituloAdmin, paginaAtiva }) %>
+
+<%- include('../partials/alerts') %>
+
+<% if (mensagens && mensagens.length) { %>
+<table>
+  <thead>
+    <tr><th>Nome</th><th>Email</th><th>Assunto</th><th>Data</th><th>Estado</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+    <% mensagens.forEach(m => { %>
+      <tr>
+        <td><strong><%= m.nome %></strong></td>
+        <td><a href="mailto:<%= m.email %>"><%= m.email %></a></td>
+        <td><%= m.assunto || '—' %></td>
+        <td><%= new Date(m.criado_em).toLocaleDateString('pt-PT') %></td>
+        <td><% if (m.lida) { %><span class="badge badge-gray">Lida</span><% } else { %><span class="badge badge-ciano">Nova</span><% } %></td>
+        <td class="table-actions">  <a class="btn btn-primary btn-sm"
+             href="mailto:<%= m.email %>?subject=<%= encodeURIComponent('Re: ' + (m.assunto || 'A tua mensagem para a AC Services')) %>&body=<%= encodeURIComponent('Olá ' + m.nome + ',\n\nObrigado por entrares em contacto com a AC Services.\n\n\n\n---\nMensagem original:\n' + m.mensagem) %>">
+            Responder
+          </a>
+          <% if (!m.lida) { %>
+            <form action="/admin/mensagens/<%= m.id %>/lida" method="POST">
+              <button type="submit" class="btn btn-dark btn-sm">Marcar como lida</button>
+            </form>
+          <% } %>
+          <form action="/admin/mensagens/<%= m.id %>/eliminar" method="POST" onsubmit="return confirm('Eliminar esta mensagem?');">
+            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="6" style="background:var(--cinza-claro);font-size:0.85rem;color:var(--cinza-medio);"><%= m.mensagem %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } else { %>
+  <div class="empty-state">Ainda não há mensagens recebidas.</div>
+<% } %>
+
+<%- include('_layout_bottom') %>

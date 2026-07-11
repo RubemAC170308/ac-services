@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof tituloPagina !== 'undefined' ? tituloPagina + ' | AC Services' : 'AC Services — Soluções Tecnológicas Inteligentes' %></title>
+  <meta name="description" content="AC Services — desenvolvimento de sites e sistemas, redes, manutenção informática e consultoria em TI em Moçambique.">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo"><img src="/img/logo.svg" alt="AC Services"></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a></li>
+          <li><a href="/sobre" class="<%= page === 'sobre' ? 'active' : '' %>">Sobre</a></li>
+          <li><a href="/servicos" class="<%= page === 'servicos' ? 'active' : '' %>">Serviços</a></li>
+          <li><a href="/projetos" class="<%= page === 'projetos' ? 'active' : '' %>">Projetos</a></li>
+          <li><a href="/competencias" class="<%= page === 'competencias' ? 'active' : '' %>">Competências</a></li>
+          <li><a href="/contacto" class="<%= page === 'contacto' ? 'active' : '' %>">Contacto</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>

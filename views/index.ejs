@@ -1,0 +1,84 @@
+<% var tituloPagina = 'Home' %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <canvas id="network-canvas"></canvas>
+  <div class="container hero-flex">
+    <div class="hero-logo-col">
+      <img src="/img/logo-hero.svg" alt="AC Services" class="hero-logo">
+    </div>
+    <div class="hero-text-col">
+      <span class="eyebrow">AC Services // Moçambique</span>
+      <h1>Soluções Tecnológicas <span>Inteligentes</span> para o teu negócio</h1>
+      <p class="lead">Desenvolvimento de sites e sistemas, redes de computadores, manutenção informática e consultoria em TI — construído com rigor técnico e pensado para a realidade moçambicana.</p>
+      <div class="hero-actions">
+        <a href="/contacto" class="btn btn-primary">Pedir orçamento</a>
+        <a href="/projetos" class="btn btn-outline">Ver projetos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Serviços pensados de ponta a ponta</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+        <h3>Desenvolvimento de Sites</h3><p>Sites institucionais e portfólios rápidos, responsivos e fáceis de manter.</p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+        <h3>Desenvolvimento de Sistemas</h3><p>Sistemas de gestão à medida, do estoque ao atendimento ao cliente.</p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></span>
+        <h3>Redes de Computadores</h3><p>Planeamento, instalação e configuração de redes locais e sem fios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Portfólio</span>
+      <h2>Projetos em destaque</h2>
+    </div>
+    <% if (destaques && destaques.length) { %>
+      <div class="grid-3">
+        <% destaques.forEach(p => { %>
+          <div class="project-card">
+            <div class="project-thumb">
+              <% if (p.imagem) { %><img src="<%= p.imagem %>" alt="<%= p.titulo %>"><% } else { %>&lt;<%= p.categoria %>/&gt;<% } %>
+            </div>
+            <div class="project-body">
+              <span class="project-tag"><%= p.categoria %></span>
+              <h3><%= p.titulo %></h3>
+              <p><%= p.descricao.length > 90 ? p.descricao.slice(0,90) + '…' : p.descricao %></p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">Ainda sem projetos em destaque. Os projetos aparecerão aqui assim que forem adicionados no painel administrativo.</div>
+    <% } %>
+    <div style="text-align:center;margin-top:40px;"><a href="/projetos" class="btn btn-dark">Ver todos os projetos</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head" style="margin:0 auto 50px;text-align:center;max-width:600px;">
+      <span class="eyebrow">Vamos conversar</span>
+      <h2>Tens um projeto em mente?</h2>
+      <p style="color:var(--cinza-medio);">Do site institucional ao sistema completo — conta-me o que precisas e construímos juntos a solução certa.</p>
+    </div>
+    <div style="text-align:center;"><a href="/contacto" class="btn btn-primary">Fala com a AC Services</a></div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

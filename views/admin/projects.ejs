@@ -1,0 +1,36 @@
+<% var tituloAdmin = 'Projetos'; var paginaAtiva = 'projetos'; %>
+<%- include('_layout_top', { tituloAdmin, paginaAtiva }) %>
+
+<%- include('../partials/alerts') %>
+
+<div style="margin-bottom:20px;">
+  <a href="/admin/projetos/novo" class="btn btn-primary btn-sm">+ Novo projeto</a>
+</div>
+
+<% if (projetos && projetos.length) { %>
+<table>
+  <thead>
+    <tr><th>Título</th><th>Categoria</th><th>Destaque</th><th>Criado em</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+    <% projetos.forEach(p => { %>
+      <tr>
+        <td><strong><%= p.titulo %></strong></td>
+        <td><%= p.categoria %></td>
+        <td><% if (p.destaque) { %><span class="badge badge-ciano">Sim</span><% } else { %><span class="badge badge-gray">Não</span><% } %></td>
+        <td><%= new Date(p.criado_em).toLocaleDateString('pt-PT') %></td>
+        <td class="table-actions">
+          <a href="/admin/projetos/<%= p.id %>/editar" class="btn btn-dark btn-sm">Editar</a>
+          <form action="/admin/projetos/<%= p.id %>/eliminar" method="POST" onsubmit="return confirm('Eliminar este projeto? Esta ação não pode ser desfeita.');">
+            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } else { %>
+  <div class="empty-state">Ainda não há projetos. <a href="/admin/projetos/novo" style="color:var(--ciano);">Cria o primeiro →</a></div>
+<% } %>
+
+<%- include('_layout_bottom') %>

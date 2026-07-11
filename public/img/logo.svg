@@ -1,0 +1,28 @@
+<svg width="220" height="60" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradAC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00B4D8"/>
+      <stop offset="100%" stop-color="#0A2540"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Símbolo: nó de rede formado pelas letras A e C interligadas -->
+  <g transform="translate(4,6)">
+    <rect x="0" y="0" width="48" height="48" rx="10" fill="#0A2540"/>
+    <!-- Letra A estilizada -->
+    <path d="M13 36 L20 12 L23 12 L30 36 M15.5 28 H27.5" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Letra C estilizada, sobreposta em ciano -->
+    <path d="M35 16 A9 9 0 1 0 35 32" stroke="#00B4D8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <!-- Nós de circuito (pontos de rede) -->
+    <circle cx="35" cy="16" r="2.2" fill="#00B4D8"/>
+    <circle cx="35" cy="32" r="2.2" fill="#00B4D8"/>
+    <circle cx="8" cy="40" r="1.6" fill="#00B4D8"/>
+    <circle cx="40" cy="8" r="1.6" fill="#00B4D8"/>
+    <line x1="8" y1="40" x2="13" y2="36" stroke="#00B4D8" stroke-width="1.4"/>
+    <line x1="40" y1="8" x2="35" y2="16" stroke="#00B4D8" stroke-width="1.4"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="62" y="34" font-family="'Space Grotesk', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0A2540">AC<tspan fill="#00B4D8">Services</tspan></text>
+  <text x="62" y="48" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="1.5" fill="#5B6B7C">SOLUÇÕES TECNOLÓGICAS INTELIGENTES</text>
+</svg>

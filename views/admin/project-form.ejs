@@ -1,0 +1,46 @@
+<% var tituloAdmin = projeto ? 'Editar Projeto' : 'Novo Projeto'; var paginaAtiva = 'projetos'; %>
+<%- include('_layout_top', { tituloAdmin, paginaAtiva }) %>
+
+<%- include('../partials/alerts') %>
+
+<div class="card" style="max-width:640px;">
+  <form action="<%= projeto ? '/admin/projetos/' + projeto.id + '/editar' : '/admin/projetos/novo' %>" method="POST" enctype="multipart/form-data">
+    <div class="field">
+      <label for="titulo">Título *</label>
+      <input type="text" id="titulo" name="titulo" required value="<%= projeto ? projeto.titulo : '' %>">
+    </div>
+    <div class="field">
+      <label for="categoria">Categoria *</label>
+      <input type="text" id="categoria" name="categoria" required placeholder="Ex: Sistemas, Sites, Académico" value="<%= projeto ? projeto.categoria : '' %>">
+    </div>
+    <div class="field">
+      <label for="descricao">Descrição *</label>
+      <textarea id="descricao" name="descricao" required><%= projeto ? projeto.descricao : '' %></textarea>
+    </div>
+    <div class="field">
+      <label for="tecnologias">Tecnologias (separadas por vírgula)</label>
+      <input type="text" id="tecnologias" name="tecnologias" placeholder="Node.js, Express, MySQL" value="<%= projeto ? projeto.tecnologias : '' %>">
+    </div>
+    <div class="field">
+      <label for="link_externo">Link externo (opcional)</label>
+      <input type="url" id="link_externo" name="link_externo" placeholder="https://..." value="<%= projeto && projeto.link_externo ? projeto.link_externo : '' %>">
+    </div>
+    <div class="field">
+      <label for="imagem">Imagem do projeto</label>
+      <input type="file" id="imagem" name="imagem" accept="image/*">
+      <% if (projeto && projeto.imagem) { %>
+        <img src="<%= projeto.imagem %>" alt="" style="margin-top:10px;height:80px;border-radius:8px;">
+      <% } %>
+    </div>
+    <div class="field checkbox-field">
+      <input type="checkbox" id="destaque" name="destaque" <%= projeto && projeto.destaque ? 'checked' : '' %>>
+      <label for="destaque" style="margin:0;">Mostrar em destaque na página inicial</label>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:10px;">
+      <button type="submit" class="btn btn-primary"><%= projeto ? 'Guardar alterações' : 'Criar projeto' %></button>
+      <a href="/admin/projetos" class="btn btn-dark">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+<%- include('_layout_bottom') %>

@@ -1,0 +1,30 @@
+<% var tituloAdmin = 'Dashboard'; var paginaAtiva = 'dashboard'; %>
+<%- include('_layout_top', { tituloAdmin, paginaAtiva }) %>
+
+<%- include('../partials/alerts') %>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="num"><%= totalProjetos %></div>
+    <div class="label">Projetos publicados</div>
+  </div>
+  <div class="stat-card">
+    <div class="num"><%= totalMensagens %></div>
+    <div class="label">Mensagens recebidas</div>
+  </div>
+  <div class="stat-card">
+    <div class="num"><%= naoLidas %></div>
+    <div class="label">Mensagens por ler</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Bem-vindo ao painel da AC Services</h3>
+  <p style="color:var(--cinza-medio);">A partir daqui podes adicionar e editar os projetos do teu portfólio, e consultar as mensagens enviadas pelo formulário de contacto do site.</p>
+  <div style="display:flex;gap:14px;margin-top:20px;">
+    <a href="/admin/projetos/novo" class="btn btn-primary btn-sm">+ Novo projeto</a>
+    <a href="/admin/mensagens" class="btn btn-dark btn-sm">Ver mensagens</a>
+  </div>
+</div>
+
+<%- include('_layout_bottom') %>

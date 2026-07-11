@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sessão | AC Services Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { background: var(--azul-escuro); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-box { background: var(--branco); border-radius: var(--raio); padding: 44px; width: 100%; max-width: 380px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    .login-box img { height: 40px; margin: 0 auto 24px; }
+    .login-box h2 { text-align: center; margin-bottom: 4px; }
+    .login-box p.sub { text-align: center; color: var(--cinza-medio); font-size: 0.9rem; margin-bottom: 28px; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="/img/logo.svg" alt="AC Services" style="display:block;">
+    <h2>Painel Administrativo</h2>
+    <p class="sub">Inicia sessão para gerir o teu site</p>
+    <%- include('../partials/alerts') %>
+    <form action="/admin/login" method="POST">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autofocus>
+      </div>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+    </form>
+    <p style="text-align:center;margin-top:22px;"><a href="/" style="color:var(--cinza-medio);font-size:0.85rem;">← Voltar ao site</a></p>
+  </div>
+</body>
+</html>
